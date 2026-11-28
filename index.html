@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profesionalno održavanje vila, apartmana, vikendica i poslovnih objekata na Vlašiću.">
+  <meta name="theme-color" content="#101b1b">
+  <title>ODRŽAVANJE VLAŠIĆ | Briga o vašem objektu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#101b1b;--pine:#173b35;--pine2:#24564b;--gold:#c9a96e;--cream:#f4f1e9;--white:#fff;--muted:#aebbb4;--line:rgba(255,255,255,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+    header{position:absolute;z-index:5;top:0;left:0;width:100%;border-bottom:1px solid var(--line);background:rgba(10,20,19,.35);backdrop-filter:blur(10px)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:700;letter-spacing:2px;font-size:14px}.brand span{color:var(--gold)}.navlinks{display:flex;gap:26px;font-size:13px;color:#e5e8e3}.navlinks a:hover{color:var(--gold)}
+    .lang{border:1px solid var(--line);background:transparent;color:white;padding:8px 12px;border-radius:30px;cursor:pointer}
+    .hero{min-height:740px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(7,18,17,.91),rgba(7,18,17,.55) 55%,rgba(7,18,17,.25)),linear-gradient(0deg,rgba(7,18,17,.6),transparent 55%),url('https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=2200&q=85') center/cover}
+    .hero-content{padding:150px 0 90px;max-width:720px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:600 clamp(42px,7vw,78px)/1.08 "Playfair Display",serif;margin:22px 0}.hero p{color:#e1e5df;font-size:17px;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 22px;border-radius:3px;border:1px solid var(--gold);background:var(--gold);color:#17201c;font-weight:700;font-size:13px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn.outline{background:transparent;color:white;border-color:rgba(255,255,255,.5)}
+    section{padding:88px 0}.section-head{max-width:650px;margin-bottom:36px}.section-head h2{font:600 clamp(32px,4vw,48px)/1.15 "Playfair Display",serif;margin:10px 0 14px}.section-head p{color:#b9c4bd;margin:0}
+    .services{background:var(--cream);color:var(--ink)}.services .section-head p{color:#66716a}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{background:#fff;padding:27px;min-height:190px;border:1px solid #e6e1d6}.service .num{color:#b28d50;font-size:12px;letter-spacing:2px}.service h3{font:600 22px "Playfair Display",serif;margin:15px 0 8px}.service p{color:#68736c;font-size:14px;margin:0}
+    .about{background:#142522}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.about-photo{min-height:440px;background:linear-gradient(0deg,rgba(10,20,18,.12),rgba(10,20,18,.12)),url('https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=85') center/cover}.ticks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}.tick{color:#e2e9e3;font-size:14px}.tick:before{content:"✓";color:var(--gold);margin-right:10px}
+    .booking{background:#f4f1e9;color:var(--ink)}.booking-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:start}.booking .section-head p{color:#68736c}.contact-card{background:#173b35;color:white;padding:30px;margin-top:25px}.contact-card strong{color:var(--gold)}form{background:white;padding:30px;box-shadow:0 14px 45px rgba(0,0,0,.07)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#4c5952}.field input,.field select,.field textarea{width:100%;border:1px solid #dce1da;padding:12px;background:#fbfcfa;color:#17201c;border-radius:2px;outline-color:#b28d50}.field textarea{min-height:110px;resize:vertical}.formnote{font-size:11px;color:#79847c;margin:12px 0}.status{font-size:13px;margin-top:12px;min-height:20px}.status.ok{color:#176b45}.status.err{color:#a12c2c}
+    footer{padding:30px 0;background:#0b1413;color:#9eaaa2;font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.admin-link{opacity:.5}.admin-link:hover{opacity:1;color:var(--gold)}
+    .admin{display:none;position:fixed;inset:0;z-index:20;background:#0c1715;overflow:auto;padding:30px 0}.admin .wrap{max-width:1050px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.admin h2{font:600 36px "Playfair Display",serif}.admin-panel{background:#fff;color:#14201b;padding:24px;border-radius:4px;margin:16px 0}.admin-panel input{padding:10px;border:1px solid #ccd4ce;margin:5px}.admin table{width:100%;border-collapse:collapse;font-size:13px}.admin th,.admin td{text-align:left;padding:11px;border-bottom:1px solid #e4e8e4;vertical-align:top}.admin th{color:#59665e}.admin select{padding:7px;border:1px solid #ccd4ce}.admin .small{padding:7px 10px;font-size:11px}.admin-login{max-width:420px;margin:8vh auto}.hidden{display:none!important}
+    @media(max-width:800px){.navlinks{display:none}.hero{min-height:680px}.grid{grid-template-columns:1fr 1fr}.about-grid,.booking-grid{grid-template-columns:1fr;gap:30px}.about-photo{min-height:300px}.booking-grid{gap:10px}}
+    @media(max-width:520px){.grid,.formgrid,.ticks{grid-template-columns:1fr}.hero h1{font-size:45px}.hero p{font-size:15px}section{padding:65px 0}.service{min-height:0}.nav{height:70px}.admin table{display:block;overflow-x:auto}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">ODRŽAVANJE <span>VLAŠIĆ</span></a><nav class="navlinks"><a href="#usluge" data-bs="Usluge" data-en="Services">Usluge</a><a href="#o-nama" data-bs="O nama" data-en="About">O nama</a><a href="#zahtjev" data-bs="Pošalji zahtjev" data-en="Request service">Pošalji zahtjev</a><a href="https://wa.me/38762802225" target="_blank" rel="noopener">WhatsApp</a></nav><button class="lang" id="langBtn">EN</button></div></header>
+<main id="site">
+<section class="hero"><div class="wrap hero-content"><div class="eyebrow" data-bs="Pouzdana briga o vašem objektu" data-en="Reliable care for your property">Pouzdana briga o vašem objektu</div><h1 data-bs="Vaš objekat. Naša briga." data-en="Your property. Our care.">Vaš objekat. Naša briga.</h1><p data-bs="Profesionalno održavanje vila, apartmana, vikendica i poslovnih objekata na Vlašiću. Vi uživajte u miru planine — mi brinemo o detaljima." data-en="Professional maintenance of villas, apartments, holiday homes and business properties on Vlašić. Enjoy the mountain — we take care of the details.">Profesionalno održavanje vila, apartmana, vikendica i poslovnih objekata na Vlašiću. Vi uživajte u miru planine — mi brinemo o detaljima.</p><div class="actions"><a class="btn" href="#zahtjev" data-bs="ZATRAŽITE USLUGU" data-en="REQUEST A SERVICE">ZATRAŽITE USLUGU</a><a class="btn outline" href="tel:+38762802225" data-bs="POZOVITE NAS" data-en="CALL US">POZOVITE NAS</a></div></div></section>
+<section class="services" id="usluge"><div class="wrap"><div class="section-head"><div class="eyebrow" data-bs="Šta radimo" data-en="What we do">Šta radimo</div><h2 data-bs="Sve za uredan i funkcionalan objekat." data-en="Everything your property needs.">Sve za uredan i funkcionalan objekat.</h2><p data-bs="Jedan kontakt za redovno održavanje, pripremu objekta i hitne intervencije." data-en="One contact for regular maintenance, property preparation and urgent assistance.">Jedan kontakt za redovno održavanje, pripremu objekta i hitne intervencije.</p></div><div class="grid">
+<article class="service"><div class="num">01 /</div><h3 data-bs="Održavanje objekata" data-en="Property maintenance">Održavanje objekata</h3><p data-bs="Vile, apartmani, vikendice, kuće za odmor i poslovni prostori." data-en="Villas, apartments, holiday homes and business premises.">Vile, apartmani, vikendice, kuće za odmor i poslovni prostori.</p></article>
+<article class="service"><div class="num">02 /</div><h3 data-bs="Čišćenje i priprema" data-en="Cleaning & preparation">Čišćenje i priprema</h3><p data-bs="Redovno i generalno čišćenje te priprema prije dolaska gostiju." data-en="Regular and deep cleaning, plus preparation before guest arrivals.">Redovno i generalno čišćenje te priprema prije dolaska gostiju.</p></article>
+<article class="service"><div class="num">03 /</div><h3 data-bs="Snijeg i prilazi" data-en="Snow & access clearing">Snijeg i prilazi</h3><p data-bs="Čišćenje snijega, prilaza, stepenica i parking prostora." data-en="Snow clearing for driveways, stairs and parking areas.">Čišćenje snijega, prilaza, stepenica i parking prostora.</p></article>
+<article class="service"><div class="num">04 /</div><h3 data-bs="Domarske usluge" data-en="Caretaker services">Domarske usluge</h3><p data-bs="Obilasci, provjera stanja i sitne intervencije u objektu." data-en="Property checks, condition reports and minor on-site fixes.">Obilasci, provjera stanja i sitne intervencije u objektu.</p></article>
+<article class="service"><div class="num">05 /</div><h3 data-bs="Popravke i montaže" data-en="Repairs & installation">Popravke i montaže</h3><p data-bs="Sitni kućni popravci, montaža i praktične intervencije." data-en="Minor household repairs, installation and practical fixes.">Sitni kućni popravci, montaža i praktične intervencije.</p></article>
+<article class="service"><div class="num">06 /</div><h3 data-bs="Dostava i nabavka" data-en="Delivery & supplies">Dostava i nabavka</h3><p data-bs="Dostava potrepština za apartmane, vile, restorane i goste." data-en="Delivery of supplies for apartments, villas, restaurants and guests.">Dostava potrepština za apartmane, vile, restorane i goste.</p></article>
+</div></div></section>
+<section class="about" id="o-nama"><div class="wrap about-grid"><div class="about-photo" role="img" aria-label="Planinska kuća"></div><div><div class="eyebrow" data-bs="Pouzdan partner na Vlašiću" data-en="Your local Vlašić partner">Pouzdan partner na Vlašiću</div><div class="section-head"><h2 data-bs="Vi ste daleko. Vaš objekat je u sigurnim rukama." data-en="You are away. Your property is in good hands.">Vi ste daleko. Vaš objekat je u sigurnim rukama.</h2><p data-bs="Sarađujemo s vlasnicima koji žele uredan, spreman i funkcionalan objekat — bilo da dolaze za vikend ili izdaju smještaj tokom cijele sezone." data-en="We help owners keep their property clean, ready and functional — whether they visit for a weekend or rent it throughout the season.">Sarađujemo s vlasnicima koji žele uredan, spreman i funkcionalan objekat — bilo da dolaze za vikend ili izdaju smještaj tokom cijele sezone.</p></div><div class="ticks"><div class="tick" data-bs="Dogovor po mjeri" data-en="Tailored service">Dogovor po mjeri</div><div class="tick" data-bs="Fleksibilni termini" data-en="Flexible scheduling">Fleksibilni termini</div><div class="tick" data-bs="Jedan kontakt" data-en="One point of contact">Jedan kontakt</div><div class="tick" data-bs="Vlašić i okolina" data-en="Vlašić & nearby">Vlašić i okolina</div></div></div></div></section>
+<section class="booking" id="zahtjev"><div class="wrap booking-grid"><div><div class="section-head"><div class="eyebrow" data-bs="Rezervacije i upiti" data-en="Bookings & enquiries">Rezervacije i upiti</div><h2 data-bs="Recite nam šta vam je potrebno." data-en="Tell us what you need.">Recite nam šta vam je potrebno.</h2><p data-bs="Pošaljite zahtjev. Javit ćemo vam se radi potvrde termina, detalja i cijene. Slanje zahtjeva ne znači automatsku potvrdu rezervacije." data-en="Send a request. We will contact you to confirm the date, details and price. Submitting a request does not automatically confirm a booking.">Pošaljite zahtjev. Javit ćemo vam se radi potvrde termina, detalja i cijene. Slanje zahtjeva ne znači automatsku potvrdu rezervacije.</p></div><div class="contact-card"><div data-bs="Direktan kontakt" data-en="Direct contact">Direktan kontakt</div><p><strong>062 802 225</strong></p><a class="btn" href="https://wa.me/38762802225" target="_blank" rel="noopener">WhatsApp</a></div></div>
+<form id="requestForm"><div class="formgrid">
+<div class="field"><label for="name" data-bs="Ime i prezime *" data-en="Full name *">Ime i prezime *</label><input id="name" name="name" required maxlength="100" autocomplete="name"></div>
+<div class="field"><label for="phone" data-bs="Telefon *" data-en="Phone *">Telefon *</label><input id="phone" name="phone" required maxlength="40" autocomplete="tel"></div>
+<div class="field"><label for="email" data-bs="E-mail" data-en="Email">E-mail</label><input id="email" name="email" type="email" maxlength="150" autocomplete="email"></div>
+<div class="field"><label for="property" data-bs="Vrsta objekta" data-en="Property type">Vrsta objekta</label><select id="property" name="property"><option>Vila</option><option>Apartman</option><option>Vikendica</option><option>Hotel / restoran</option><option>Poslovni objekat</option><option>Drugo</option></select></div>
+<div class="field"><label for="service" data-bs="Potrebna usluga *" data-en="Service needed *">Potrebna usluga *</label><select id="service" name="service" required><option>Održavanje objekta</option><option>Čišćenje</option><option>Čišćenje snijega</option><option>Domarske usluge / obilazak</option><option>Popravka / montaža</option><option>Dostava / nabavka</option><option>Priprema objekta za goste</option><option>Drugo</option></select></div>
+<div class="field"><label for="location" data-bs="Lokacija objekta" data-en="Property location">Lokacija objekta</label><input id="location" name="location" placeholder="Npr. Babanovac"></div>
+<div class="field"><label for="date" data-bs="Željeni datum" data-en="Preferred date">Željeni datum</label><input id="date" name="requested_date" type="date"></div>
+<div class="field"><label for="time" data-bs="Vrijeme / period" data-en="Time / period">Vrijeme / period</label><input id="time" name="requested_time" placeholder="Npr. ujutro, cijela sezona"></div>
+<div class="field full"><label for="details" data-bs="Opis zahtjeva" data-en="Request details">Opis zahtjeva</label><textarea id="details" name="details" maxlength="3000" placeholder="Opišite objekat i šta vam je potrebno..."></textarea></div>
+</div><p class="formnote" data-bs="Slanjem obrasca pristajete da vas kontaktiramo radi obrade ovog zahtjeva. Ne šaljite lozinke ni podatke platnih kartica." data-en="By submitting, you agree that we may contact you about this request. Do not send passwords or payment card details.">Slanjem obrasca pristajete da vas kontaktiramo radi obrade ovog zahtjeva. Ne šaljite lozinke ni podatke platnih kartica.</p><button class="btn" type="submit" data-bs="POŠALJI ZAHTJEV" data-en="SEND REQUEST">POŠALJI ZAHTJEV</button><div id="formStatus" class="status" role="status" aria-live="polite"></div></form>
+</div></section></main>
+<footer><div class="wrap foot"><div>© <span id="year"></span> ODRŽAVANJE VLAŠIĆ. <span data-bs="Sva prava zadržana." data-en="All rights reserved.">Sva prava zadržana.</span></div><div><a href="tel:+38762802225">062 802 225</a> · <a class="admin-link" href="#admin" id="adminOpen">Administracija</a></div></div></footer>
+<div class="admin" id="admin">
+<div class="wrap"><div class="admin-top"><div><div class="eyebrow">ODRŽAVANJE VLAŠIĆ</div><h2>Administracija</h2></div><button class="btn outline" id="closeAdmin">Zatvori</button></div>
+<div class="admin-panel admin-login" id="loginPanel"><h3>Prijava administratora</h3><p style="color:#657168;font-size:13px">Prijavite se administratorskim e-mailom i lozinkom kreiranim u Supabase Auth.</p><form id="loginForm"><div class="field"><label>E-mail</label><input id="adminEmail" type="email" required value="inermacic1@gmail.com"></div><div class="field"><label>Lozinka</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><button class="btn" type="submit">Prijava</button><div class="status" id="loginStatus"></div></form></div>
+<div id="dashboard" class="hidden"><div class="admin-panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3>Zahtjevi i rezervacije</h3><p style="color:#657168;font-size:13px">Novi zahtjevi se pojavljuju ovdje. Status „Potvrđeno” označava rezervaciju koju ste prihvatili.</p></div><button class="btn small" id="refresh">Osvježi</button><button class="btn small outline" id="logout">Odjava</button></div><div id="requestTable">Učitavanje...</div></div></div>
+</div></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// 1) Ovdje nakon kreiranja Supabase projekta unesite Project URL i anon/public key.
+const SUPABASE_URL = 'OVDJE_UNESI_SUPABASE_PROJECT_URL';
+const SUPABASE_ANON_KEY = 'OVDJE_UNESI_SUPABASE_ANON_KEY';
+const ADMIN_EMAIL = 'inermacic1@gmail.com';
+const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('OVDJE_UNESI') && !SUPABASE_ANON_KEY.includes('OVDJE_UNESI');
+const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const $ = (id) => document.getElementById(id);
+$('year').textContent = new Date().getFullYear();
+
+let language = 'bs';
+$('langBtn').addEventListener('click', () => {
+  language = language === 'bs' ? 'en' : 'bs';
+  document.documentElement.lang = language;
+  $('langBtn').textContent = language === 'bs' ? 'EN' : 'BS';
+  document.querySelectorAll('[data-bs][data-en]').forEach(el => el.textContent = el.dataset[language]);
+  $('name').placeholder = language === 'bs' ? '' : 'Your name';
+  $('phone').placeholder = language === 'bs' ? '' : 'Phone number';
+});
+
+$('requestForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = $('formStatus');
+  if (!supabase) {
+    status.className = 'status err';
+    status.textContent = 'Stranica još nije povezana s bazom. Potrebno je unijeti Supabase URL i anon key u index.html.';
+    return;
+  }
+  const f = new FormData(e.currentTarget);
+  const payload = Object.fromEntries(f.entries());
+  payload.status = 'Novo';
+  status.className = 'status';
+  status.textContent = language === 'bs' ? 'Šaljem zahtjev...' : 'Sending request...';
+  const { error } = await supabase.from('service_requests').insert(payload);
+  if (error) {
+    status.className = 'status err';
+    status.textContent = language === 'bs' ? 'Slanje nije uspjelo. Pokušajte ponovo ili nas pozovite.' : 'Could not send. Please try again or call us.';
+    console.error(error);
+  } else {
+    status.className = 'status ok';
+    status.textContent = language === 'bs' ? 'Zahtjev je uspješno poslan. Kontaktirat ćemo vas radi potvrde.' : 'Request sent. We will contact you to confirm.';
+    e.currentTarget.reset();
+  }
+});
+
+function openAdmin(){ $('admin').style.display='block'; document.body.style.overflow='hidden'; }
+function closeAdmin(){ $('admin').style.display='none'; document.body.style.overflow=''; }
+$('adminOpen').addEventListener('click', e=>{e.preventDefault();openAdmin();});
+$('closeAdmin').addEventListener('click',closeAdmin);
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!supabase){$('loginStatus').textContent='Prvo povežite Supabase u kodu.';return;}
+  const email=$('adminEmail').value.trim().toLowerCase(), password=$('adminPassword').value;
+  if(email!==ADMIN_EMAIL){$('loginStatus').textContent='Ovaj e-mail nije ovlašten.';return;}
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error){$('loginStatus').textContent='Prijava nije uspjela. Provjerite e-mail i lozinku.';return;}
+  await loadRequests();
+});
+async function loadRequests(){
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user || user.email.toLowerCase()!==ADMIN_EMAIL){$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');return;}
+  $('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');
+  const {data,error}=await supabase.from('service_requests').select('*').order('created_at',{ascending:false});
+  if(error){$('requestTable').textContent='Greška pri učitavanju. Provjerite SQL pravila i administratorski nalog.';return;}
+  if(!data.length){$('requestTable').textContent='Još nema pristiglih zahtjeva.';return;}
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('requestTable').innerHTML=`<table><thead><tr><th>Datum prijema</th><th>Klijent / kontakt</th><th>Usluga i lokacija</th><th>Termin / opis</th><th>Status</th></tr></thead><tbody>${data.map(r=>`<tr><td>${new Date(r.created_at).toLocaleString('bs-BA')}</td><td><b>${esc(r.name)}</b><br>${esc(r.phone)}<br>${esc(r.email)}</td><td>${esc(r.service)}<br>${esc(r.property)} · ${esc(r.location)}</td><td>${esc(r.requested_date)} ${esc(r.requested_time)}<br>${esc(r.details)}</td><td><select data-id="${r.id}" class="statusSelect">${['Novo','U obradi','Potvrđeno','Završeno','Odbijeno'].map(s=>`<option ${r.status===s?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`;
+  document.querySelectorAll('.statusSelect').forEach(sel=>sel.addEventListener('change',async()=>{
+    const {error}=await supabase.from('service_requests').update({status:sel.value}).eq('id',sel.dataset.id);
+    if(error) alert('Status nije sačuvan. Provjerite dozvole.');
+  }));
+}
+$('refresh').addEventListener('click',loadRequests);
+$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('adminPassword').value='';});
+if(supabase){supabase.auth.onAuthStateChange((_event,session)=>{if(session)loadRequests();});}
+</script>
+</body>
+</html>

@@ -65,8 +65,8 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
 // 1) Ovdje nakon kreiranja Supabase projekta unesite Project URL i anon/public key.
-const SUPABASE_URL = 'OVDJE_UNESI_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY = 'OVDJE_UNESI_SUPABASE_ANON_KEY';
+const SUPABASE_URL = 'https://icscgfqplexsjhmukmtj.supabase.co/rest/v1/';
+const SUPABASE_ANON_KEY = 'sb_publishable_tdIIut1EJN-wa5OB2qaZaw_4XGb2GvB';
 const ADMIN_EMAIL = 'inermacic1@gmail.com';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('OVDJE_UNESI') && !SUPABASE_ANON_KEY.includes('OVDJE_UNESI');
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;

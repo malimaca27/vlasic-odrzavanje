@@ -118,7 +118,7 @@ $('loginForm').addEventListener('submit',async e=>{
   const email=$('adminEmail').value.trim().toLowerCase(), password=$('adminPassword').value;
   if(email!==ADMIN_EMAIL){$('loginStatus').textContent='Ovaj e-mail nije ovlašten.';return;}
   const {error}=await supabase.auth.signInWithPassword({email,password});
-  if(error){$('loginStatus').textContent='Prijava nije uspjela. Provjerite e-mail i lozinku.';return;}
+  if(error){console.error('Login error:', error);$('loginStatus').textContent='Greška:'+error.message;;return;}
   await loadRequests();
 });
 async function loadRequests(){

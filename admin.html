@@ -496,12 +496,18 @@ $('logout').addEventListener('click', async () => {
 // PROVJERA POSTOJEĆE SESIJE
 const { data: { session } } = await supabase.auth.getSession();
 
-if (session) {
-  if (session.user.email?.toLowerCase() === ADMIN_EMAIL) {
-    await loadRequests();
-  } else {
-    await supabase.auth.signOut();
-  }
+const urlParams = new URLSearchParams(window.location.search);
+const isRecovery =
+  urlParams.get('type') === 'recovery' ||
+  window.location.hash.includes('type=recovery');
+
+if (isRecovery) {
+  showResetForm();
+} else if (session) {
+  showDashboard();
+  loadRequests();
+} else {
+  showLogin();
 }
 </script>
 

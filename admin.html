@@ -262,7 +262,10 @@ const supabase = createClient(
 const $ = id => document.getElementById(id);
 
 $('year').textContent = new Date().getFullYear();
-
+function showDashboard() {
+  $('loginPanel').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+}
 function showResetForm() {
   $('loginForm').classList.add('hidden');
   $('forgotPasswordBox').classList.add('hidden');

@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b1b">
+<title>Administracija | ODRŽAVANJE VLAŠIĆ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:#101b1b;
+  --pine:#173b35;
+  --gold:#c9a96e;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--ink);
+  color:white;
+  font-family:"DM Sans",sans-serif;
+  line-height:1.6;
+}
+.wrap {width:min(1050px,92%);margin:auto}
+header {
+  border-bottom:1px solid rgba(255,255,255,.13);
+  padding:20px 0;
+}
+.brand {
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:14px;
+}
+.brand span {color:var(--gold)}
+main {padding:45px 0}
+h1,h2 {font-family:"Playfair Display",serif}
+h1 {font-size:38px;margin:8px 0}
+h2 {font-size:25px}
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:700;
+}
+.admin-panel {
+  background:white;
+  color:#14201b;
+  padding:25px;
+  border-radius:5px;
+  margin:20px 0;
+}
+.admin-login {
+  max-width:440px;
+  margin:45px auto;
+}
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin:15px 0;
+}
+.field label {
+  font-size:13px;
+  font-weight:700;
+}
+.field input {
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd4ce;
+  border-radius:3px;
+  font:inherit;
+}
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:12px 19px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#17201c;
+  font-weight:700;
+  font-size:13px;
+  border-radius:3px;
+  cursor:pointer;
+}
+.btn:hover {filter:brightness(1.08)}
+.btn.outline {
+  background:transparent;
+  color:white;
+}
+.btn.small {padding:8px 12px}
+.status {font-size:13px;margin-top:12px;min-height:20px}
+.status.err {color:#a12c2c}
+.status.ok {color:#176b45}
+.hidden {display:none!important}
+.admin-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+.table-wrap {overflow-x:auto}
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+  min-width:650px;
+}
+th,td {
+  text-align:left;
+  padding:11px;
+  border-bottom:1px solid #e4e8e4;
+  vertical-align:top;
+}
+th {color:#59665e}
+select {
+  padding:8px;
+  border:1px solid #ccd4ce;
+  max-width:140px;
+}
+footer {
+  padding:25px 0;
+  color:#9eaaa2;
+  font-size:12px;
+}
+@media(max-width:520px) {
+  h1 {font-size:31px}
+  main {padding:25px 0}
+  .admin-panel {padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">ODRŽAVANJE <span>VLAŠIĆ</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="admin-top">
+    <div>
+      <div class="eyebrow">ZAŠTIĆENI PRISTUP</div>
+      <h1>Administracija</h1>
+    </div>
+    <a href="./" class="btn outline">Javna stranica</a>
+  </div>
+
+  <!-- PRIJAVA -->
+  <div class="admin-panel admin-login" id="loginPanel">
+
+    <h2>Prijava administratora</h2>
+    <p>Prijavite se administratorskim e-mailom i lozinkom.</p>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="adminEmail">E-mail</label>
+        <input
+          id="adminEmail"
+          type="email"
+          required
+          value="inermacic1@gmail.com"
+          autocomplete="username">
+      </div>
+
+      <div class="field">
+        <label for="adminPassword">Lozinka</label>
+        <input
+          id="adminPassword"
+          type="password"
+          required
+          autocomplete="current-password">
+      </div>
+
+      <button class="btn" type="submit">Prijava</button>
+      <div class="status" id="loginStatus"></div>
+
+    </form>
+
+    <div id="forgotPasswordBox">
+      <button class="btn" type="button" id="forgotPasswordButton">
+        Zaboravili ste lozinku?
+      </button>
+      <div class="status" id="forgotPasswordStatus"></div>
+    </div>
+
+    <!-- NOVA LOZINKA -->
+    <form id="resetPasswordForm" class="hidden">
+
+      <h2>Postavi novu lozinku</h2>
+
+      <div class="field">
+        <label for="newPassword">Nova lozinka</label>
+        <input id="newPassword" type="password" minlength="6" required>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Ponovi novu lozinku</label>
+        <input id="confirmPassword" type="password" minlength="6" required>
+      </div>
+
+      <button class="btn" type="submit">Sačuvaj novu lozinku</button>
+      <div class="status" id="resetPasswordStatus"></div>
+
+    </form>
+
+  </div>
+
+  <!-- ADMINISTRATORSKA KONTROLNA TABLA -->
+  <div id="dashboard" class="hidden">
+
+    <div class="admin-panel">
+
+      <div class="admin-top">
+        <div>
+          <h2>Zahtjevi i rezervacije</h2>
+          <p>Novi zahtjevi klijenata pojavljuju se ovdje.</p>
+        </div>
+
+        <div>
+          <button class="btn small" id="refresh">Osvježi</button>
+          <button class="btn small" id="logout">Odjava</button>
+        </div>
+      </div>
+
+      <div id="requestTable">Učitavanje...</div>
+
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> ODRŽAVANJE VLAŠIĆ
+  </div>
+</footer>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://icscgfqplexsjhmukmtj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_tdIIut1EJN-wa5OB2qaZaw_4XGb2GvB';
+const ADMIN_EMAIL = 'inermacic1@gmail.com';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+$('year').textContent = new Date().getFullYear();
+
+function showResetForm() {
+  $('loginForm').classList.add('hidden');
+  $('forgotPasswordBox').classList.add('hidden');
+  $('resetPasswordForm').classList.remove('hidden');
+}
+
+function showLogin() {
+  $('dashboard').classList.add('hidden');
+  $('loginPanel').classList.remove('hidden');
+  $('loginForm').classList.remove('hidden');
+  $('forgotPasswordBox').classList.remove('hidden');
+  $('resetPasswordForm').classList.add('hidden');
+}
+
+async function loadRequests() {
+
+  const { data: { user }, error: userError } =
+    await supabase.auth.getUser();
+
+  if (userError || !user ||
+      user.email?.toLowerCase() !== ADMIN_EMAIL) {
+    await supabase.auth.signOut();
+    showLogin();
+    return;
+  }
+
+  $('loginPanel').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('requestTable').textContent = 'Učitavanje zahtjeva...';
+
+  const { data, error } = await supabase
+    .from('service_requests')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    $('requestTable').textContent =
+      'Greška pri učitavanju. Provjerite SQL pravila i dozvole.';
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    $('requestTable').textContent =
+      'Još nema pristiglih zahtjeva.';
+    return;
+  }
+
+  const esc = value =>
+    String(value ?? '').replace(/[&<>"']/g, char => ({
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char]));
+
+  $('requestTable').innerHTML = `
+    <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Datum prijema</th>
+          <th>Klijent / kontakt</th>
+          <th>Usluga i lokacija</th>
+          <th>Termin / opis</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${data.map(r => `
+          <tr>
+            <td>${new Date(r.created_at).toLocaleString('bs-BA')}</td>
+            <td>
+              <b>${esc(r.name)}</b><br>
+              ${esc(r.phone)}<br>
+              ${esc(r.email)}
+            </td>
+            <td>
+              ${esc(r.service)}<br>
+              ${esc(r.property)} · ${esc(r.location)}
+            </td>
+            <td>
+              ${esc(r.requested_date)}
+              ${esc(r.requested_time)}<br>
+              ${esc(r.details)}
+            </td>
+            <td>
+              <select data-id="${esc(r.id)}" class="statusSelect">
+                ${['Novo','U obradi','Potvrđeno','Završeno','Odbijeno']
+                  .map(s => `<option ${r.status === s ? 'selected' : ''}>${s}</option>`)
+                  .join('')}
+              </select>
+            </td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+    </div>
+  `;
+
+  document.querySelectorAll('.statusSelect').forEach(select => {
+    select.addEventListener('change', async () => {
+
+      const { error } = await supabase
+        .from('service_requests')
+        .update({ status: select.value })
+        .eq('id', select.dataset.id);
+
+      if (error) {
+        alert('Status nije sačuvan. Provjerite dozvole u Supabaseu.');
+      }
+    });
+  });
+}
+
+// PRIJAVA
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+
+  $('loginStatus').textContent = 'Provjeravam prijavu...';
+
+  const email = $('adminEmail').value.trim().toLowerCase();
+  const password = $('adminPassword').value;
+
+  if (email !== ADMIN_EMAIL) {
+    $('loginStatus').textContent = 'Ovaj e-mail nije ovlašten.';
+    return;
+  }
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    $('loginStatus').textContent = error.message;
+    return;
+  }
+
+  await loadRequests();
+});
+
+// SLANJE LINKA ZA RESETOVANJE LOZINKE
+$('forgotPasswordButton').addEventListener('click', async () => {
+
+  const email = $('adminEmail').value.trim().toLowerCase();
+
+  if (email !== ADMIN_EMAIL) {
+    $('forgotPasswordStatus').textContent =
+      'Unesite administratorski e-mail.';
+    return;
+  }
+
+  $('forgotPasswordStatus').textContent = 'Šaljem link...';
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      'https://malimaca27.github.io/vlasic-odrzavanje/admin.html'
+  });
+
+  $('forgotPasswordStatus').textContent = error
+    ? error.message
+    : 'Link za promjenu lozinke poslan je na vaš e-mail.';
+});
+
+// PREPOZNAVANJE LINKA ZA OPORAVAK
+supabase.auth.onAuthStateChange((event, session) => {
+
+  if (event === 'PASSWORD_RECOVERY') {
+    showResetForm();
+  } else if (event === 'SIGNED_OUT') {
+    showLogin();
+  } else if (event === 'SIGNED_IN' && session) {
+    setTimeout(() => loadRequests(), 0);
+  }
+
+});
+
+// POSTAVLJANJE NOVE LOZINKE
+$('resetPasswordForm').addEventListener('submit', async e => {
+
+  e.preventDefault();
+
+  const password = $('newPassword').value;
+  const confirmation = $('confirmPassword').value;
+
+  if (password.length < 6) {
+    $('resetPasswordStatus').textContent =
+      'Lozinka mora imati najmanje 6 znakova.';
+    return;
+  }
+
+  if (password !== confirmation) {
+    $('resetPasswordStatus').textContent =
+      'Lozinke se ne podudaraju.';
+    return;
+  }
+
+  $('resetPasswordStatus').textContent = 'Čuvam novu lozinku...';
+
+  const { error } = await supabase.auth.updateUser({
+    password
+  });
+
+  if (error) {
+    $('resetPasswordStatus').textContent = error.message;
+    return;
+  }
+
+  await supabase.auth.signOut();
+
+  $('resetPasswordForm').reset();
+  $('loginForm').reset();
+  $('adminEmail').value = ADMIN_EMAIL;
+
+  showLogin();
+
+  $('loginStatus').textContent =
+    'Lozinka je promijenjena. Sada se možete prijaviti.';
+});
+
+// OSVJEŽAVANJE I ODJAVA
+$('refresh').addEventListener('click', loadRequests);
+
+$('logout').addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  $('adminPassword').value = '';
+  showLogin();
+});
+
+// PROVJERA POSTOJEĆE SESIJE
+const { data: { session } } = await supabase.auth.getSession();
+
+if (session) {
+  if (session.user.email?.toLowerCase() === ADMIN_EMAIL) {
+    await loadRequests();
+  } else {
+    await supabase.auth.signOut();
+  }
+}
+</script>
+
+</body>
+</html>

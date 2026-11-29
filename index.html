@@ -58,7 +58,93 @@
 <footer><div class="wrap foot"><div>© <span id="year"></span> ODRŽAVANJE VLAŠIĆ. <span data-bs="Sva prava zadržana." data-en="All rights reserved.">Sva prava zadržana.</span></div><div><a href="tel:+38762802225">062 802 225</a> · <a class="admin-link" href="#admin" id="adminOpen">Administracija</a></div></div></footer>
 <div class="admin" id="admin">
 <div class="wrap"><div class="admin-top"><div><div class="eyebrow">ODRŽAVANJE VLAŠIĆ</div><h2>Administracija</h2></div><button class="btn outline" id="closeAdmin">Zatvori</button></div>
-<div class="admin-panel admin-login" id="loginPanel"><h3>Prijava administratora</h3><p style="color:#657168;font-size:13px">Prijavite se administratorskim e-mailom i lozinkom kreiranim u Supabase Auth.</p><form id="loginForm"><div class="field"><label>E-mail</label><input id="adminEmail" type="email" required value="inermacic1@gmail.com"></div><div class="field"><label>Lozinka</label><input id="adminPassword" type="password" required autocomplete="current-password"></div><button class="btn" type="submit">Prijava</button><div class="status" id="loginStatus"></div></form></div>
+<div class="admin-panel admin-login" id="loginPanel">
+
+    <h3>Prijava administratora</h3>
+
+    <p style="color:#657168;font-size:13px">
+        Prijavite se administratorskim e-mailom i lozinkom.
+    </p>
+
+    <!-- PRIJAVA -->
+    <form id="loginForm">
+
+        <div class="field">
+            <label>E-mail</label>
+            <input
+                id="adminEmail"
+                type="email"
+                required
+                value="inermacic1@gmail.com"
+            >
+        </div>
+
+        <div class="field">
+            <label>Lozinka</label>
+            <input
+                id="adminPassword"
+                type="password"
+                required
+                autocomplete="current-password"
+            >
+        </div>
+
+        <button class="btn" type="submit">Prijava</button>
+
+        <div class="status" id="loginStatus"></div>
+
+    </form>
+
+    <!-- ZAHTJEV ZA NOVU LOZINKU -->
+    <div id="forgotPasswordBox">
+
+        <button
+            class="btn"
+            type="button"
+            id="forgotPasswordButton"
+            style="margin-top:12px"
+        >
+            Zaboravili ste lozinku?
+        </button>
+
+        <div class="status" id="forgotPasswordStatus"></div>
+
+    </div>
+
+    <!-- POSTAVLJANJE NOVE LOZINKE -->
+    <form id="resetPasswordForm" class="hidden">
+
+        <h3>Postavi novu lozinku</h3>
+
+        <div class="field">
+            <label>Nova lozinka</label>
+            <input
+                id="newPassword"
+                type="password"
+                minlength="6"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label>Ponovi novu lozinku</label>
+            <input
+                id="confirmPassword"
+                type="password"
+                minlength="6"
+                required
+            >
+        </div>
+
+        <button class="btn" type="submit">
+            Sačuvaj novu lozinku
+        </button>
+
+        <div class="status" id="resetPasswordStatus"></div>
+
+    </form>
+
+</div>
 <div id="dashboard" class="hidden"><div class="admin-panel"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h3>Zahtjevi i rezervacije</h3><p style="color:#657168;font-size:13px">Novi zahtjevi se pojavljuju ovdje. Status „Potvrđeno” označava rezervaciju koju ste prihvatili.</p></div><button class="btn small" id="refresh">Osvježi</button><button class="btn small outline" id="logout">Odjava</button></div><div id="requestTable">Učitavanje...</div></div></div>
 </div></div>
 <script type="module">
@@ -70,6 +156,82 @@ const SUPABASE_ANON_KEY = 'sb_publishable_tdIIut1EJN-wa5OB2qaZaw_4XGb2GvB';
 const ADMIN_EMAIL = 'inermacic1@gmail.com';
 const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('OVDJE_UNESI') && !SUPABASE_ANON_KEY.includes('OVDJE_UNESI');
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+  // SLANJE LINKA ZA PROMJENU LOZINKE
+document.getElementById('forgotPasswordButton')
+.addEventListener('click', async () => {
+
+    const email = document.getElementById('adminEmail').value.trim();
+    const status = document.getElementById('forgotPasswordStatus');
+
+    if (!email) {
+        status.textContent = 'Unesite administratorski e-mail.';
+        return;
+    }
+
+    status.textContent = 'Šaljem link za promjenu lozinke...';
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: 'https://malimaca27.github.io/vlasic-odrzavanje/'
+    });
+
+    if (error) {
+        status.textContent = error.message;
+    } else {
+        status.textContent = 'Link za novu lozinku poslan je na vaš e-mail.';
+    }
+});
+
+
+// PREPOZNAVANJE LINKA ZA RESETOVANJE
+supabase.auth.onAuthStateChange((event, session) => {
+
+    if (event === 'PASSWORD_RECOVERY') {
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('forgotPasswordBox').classList.add('hidden');
+        document.getElementById('resetPasswordForm').classList.remove('hidden');
+    }
+
+});
+
+
+// ČUVANJE NOVE LOZINKE
+document.getElementById('resetPasswordForm')
+.addEventListener('submit', async (e) => {
+
+    e.preventDefault();
+
+    const password = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+    const status = document.getElementById('resetPasswordStatus');
+
+    if (password.length < 6) {
+        status.textContent = 'Lozinka mora imati najmanje 6 znakova.';
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        status.textContent = 'Lozinke se ne podudaraju.';
+        return;
+    }
+
+    status.textContent = 'Čuvam novu lozinku...';
+
+    const { error } = await supabase.auth.updateUser({
+        password: password
+    });
+
+    if (error) {
+        status.textContent = error.message;
+    } else {
+        status.textContent = 'Lozinka je uspješno promijenjena. Sada se možete prijaviti.';
+        document.getElementById('resetPasswordForm').classList.add('hidden');
+        document.getElementById('loginForm').classList.remove('hidden');
+        document.getElementById('forgotPasswordBox').classList.remove('hidden');
+
+        await supabase.auth.signOut();
+    }
+
+});
 const $ = (id) => document.getElementById(id);
 $('year').textContent = new Date().getFullYear();
 

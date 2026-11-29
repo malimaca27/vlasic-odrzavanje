@@ -256,7 +256,16 @@ const ADMIN_EMAIL = 'inermacic1@gmail.com';
 
 const supabase = createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      flowType: 'implicit',
+      storageKey: 'odrzavanje-vlasic-auth'
+    }
+  }
 );
 
 const $ = id => document.getElementById(id);

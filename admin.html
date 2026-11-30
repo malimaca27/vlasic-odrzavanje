@@ -432,7 +432,7 @@ $('forgotPasswordButton').addEventListener('click', async () => {
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
     redirectTo:
-      'https://malimaca27.github.io/vlasic-odrzavanje/admin.html'
+  'https://malimaca27.github.io/vlasic-odrzavanje/admin.html?mode=recovery'
   });
 
   $('forgotPasswordStatus').textContent = error
@@ -442,15 +442,16 @@ $('forgotPasswordButton').addEventListener('click', async () => {
 
 // PREPOZNAVANJE LINKA ZA OPORAVAK
 supabase.auth.onAuthStateChange((event, session) => {
+  const recoveryMode =
+    new URLSearchParams(window.location.search).get('mode') === 'recovery';
 
-  if (event === 'PASSWORD_RECOVERY') {
+  if (event === 'PASSWORD_RECOVERY' || recoveryMode) {
     showResetForm();
   } else if (event === 'SIGNED_OUT') {
     showLogin();
   } else if (event === 'SIGNED_IN' && session) {
     setTimeout(() => loadRequests(), 0);
   }
-
 });
 
 // POSTAVLJANJE NOVE LOZINKE
@@ -509,17 +510,29 @@ $('logout').addEventListener('click', async () => {
 const { data: { session } } = await supabase.auth.getSession();
 
 const urlParams = new URLSearchParams(window.location.search);
+
 const isRecovery =
+
+  urlParams.get('mode') === 'recovery' ||
+
   urlParams.get('type') === 'recovery' ||
+
   window.location.hash.includes('type=recovery');
 
 if (isRecovery) {
+
   showResetForm();
+
 } else if (session) {
+
   showDashboard();
+
   loadRequests();
+
 } else {
+
   showLogin();
+
 }
 </script>
 

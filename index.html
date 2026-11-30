@@ -171,7 +171,7 @@ document.getElementById('forgotPasswordButton')
     status.textContent = 'Šaljem link za promjenu lozinke...';
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: 'https://malimaca27.github.io/vlasic-odrzavanje/'
+        redirectTo: redirectTo: 'https://malimaca27.github.io/vlasic-odrzavanje/admin.html?mode=recovery'
     });
 
     if (error) {

@@ -278,7 +278,6 @@ function showDashboard() {
 function showResetForm() {
   $('dashboard').classList.add('hidden');
   $('loginPanel').classList.remove('hidden');
-
   $('loginForm').classList.add('hidden');
   $('forgotPasswordBox').classList.add('hidden');
   $('resetPasswordForm').classList.remove('hidden');
@@ -434,9 +433,8 @@ $('forgotPasswordButton').addEventListener('click', async () => {
   $('forgotPasswordStatus').textContent = 'Šaljem link...';
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo:
-  'https://malimaca27.github.io/vlasic-odrzavanje/admin.html?mode=recovery'
-  });
+  redirectTo: 'https://malimaca27.github.io/vlasic-odrzavanje/admin.html?mode=recovery'
+});
 
   $('forgotPasswordStatus').textContent = error
     ? error.message
@@ -445,14 +443,25 @@ $('forgotPasswordButton').addEventListener('click', async () => {
 
 // PREPOZNAVANJE LINKA ZA OPORAVAK
 supabase.auth.onAuthStateChange((event, session) => {
-  const recoveryMode =
-    new URLSearchParams(window.location.search).get('mode') === 'recovery';
 
-  if (event === 'PASSWORD_RECOVERY' || recoveryMode) {
+  const params = new URLSearchParams(window.location.search);
+
+  const recovery =
+    params.get('mode') === 'recovery' ||
+    params.get('type') === 'recovery' ||
+    window.location.hash.includes('type=recovery');
+
+  if (event === 'PASSWORD_RECOVERY' || recovery) {
     showResetForm();
-  } else if (event === 'SIGNED_OUT') {
+    return;
+  }
+
+  if (event === 'SIGNED_OUT') {
     showLogin();
-  } else if (event === 'SIGNED_IN' && session) {
+    return;
+  }
+
+  if (event === 'SIGNED_IN' && session) {
     setTimeout(() => loadRequests(), 0);
   }
 });
@@ -512,30 +521,20 @@ $('logout').addEventListener('click', async () => {
 // PROVJERA POSTOJEĆE SESIJE
 const { data: { session } } = await supabase.auth.getSession();
 
-const urlParams = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.search);
 
-const isRecovery =
-
-  urlParams.get('mode') === 'recovery' ||
-
-  urlParams.get('type') === 'recovery' ||
-
+const recovery =
+  params.get('mode') === 'recovery' ||
+  params.get('type') === 'recovery' ||
   window.location.hash.includes('type=recovery');
 
-if (isRecovery) {
-
+if (recovery) {
   showResetForm();
-
 } else if (session) {
-
   showDashboard();
-
   loadRequests();
-
 } else {
-
   showLogin();
-
 }
 </script>
 

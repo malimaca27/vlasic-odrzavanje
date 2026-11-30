@@ -276,6 +276,9 @@ function showDashboard() {
   $('dashboard').classList.remove('hidden');
 }
 function showResetForm() {
+  $('dashboard').classList.add('hidden');
+  $('loginPanel').classList.remove('hidden');
+
   $('loginForm').classList.add('hidden');
   $('forgotPasswordBox').classList.add('hidden');
   $('resetPasswordForm').classList.remove('hidden');

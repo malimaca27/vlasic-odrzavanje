@@ -183,14 +183,16 @@ document.getElementById('forgotPasswordButton')
 
 
 // PREPOZNAVANJE LINKA ZA RESETOVANJE
-supabase.auth.onAuthStateChange((event, session) => {
+supabase.auth.onAuthStateChange(async (event, session) => {
+    if (event === 'PASSWORD_RECOVERY' && session) {
+        document.getElementById('admin').style.display = 'block';
+        document.getElementById('dashboard').classList.add('hidden');
+        document.getElementById('loginPanel').classList.remove('hidden');
 
-    if (event === 'PASSWORD_RECOVERY') {
         document.getElementById('loginForm').classList.add('hidden');
         document.getElementById('forgotPasswordBox').classList.add('hidden');
         document.getElementById('resetPasswordForm').classList.remove('hidden');
     }
-
 });
 
 
